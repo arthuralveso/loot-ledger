@@ -1,0 +1,32 @@
+<app-card>
+  <div class="flex items-center gap-2 text-text-muted text-xs mb-1">
+    @switch (category()) {
+      @case (categoryEnum.EXPENSE) {
+        <ng-icon name="heroArrowTrendingDown" size="14" color="var(--color-expense)" />
+      }
+      @case (categoryEnum.INCOME) {
+        <ng-icon name="heroArrowTrendingUp" size="14" color="var(--color-income-text)" />
+      }
+      @case (categoryEnum.BALANCE) {
+        <ng-icon name="heroWallet" size="14" color="var(--color-link)" />
+      }
+    }
+    <span class="text-text-muted"> {{ category() | uppercase }} </span>
+  </div>
+  <p
+    class="mt-2 text-2xl font-medium"
+    [ngClass]="{
+      'text-expense': category() === categoryEnum.EXPENSE,
+      'text-income': category() === categoryEnum.INCOME,
+      'text-text-primary': category() === categoryEnum.BALANCE,
+    }"
+  >
+    R$ {{ amount() | number: '1.2-2' }}
+  </p>
+
+  <span class="text-xs text-text-muted">
+    @if (previousAmount() !== null) {
+      R$ {{ previousAmount() | number: '1.2-2' }}
+    }
+  </span>
+</app-card>

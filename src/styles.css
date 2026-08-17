@@ -1,0 +1,77 @@
+@import 'tailwindcss';
+
+@theme {
+  /* Fundo e superfícies */
+  --color-bg-app: #1a1a1f;
+  --color-surface: #232329;
+  --color-surface-elevated: #2e2e35;
+  --color-border: #3a3a42;
+
+  /* Texto */
+  --color-text-primary: #f5f5f7;
+  --color-text-muted: #7c7c83;
+
+  /* Accent — receita / positivo */
+  --color-income: #3ddc84;
+  --color-income-text: #3ee287;
+
+  /* Accent — despesa / negativo */
+  --color-expense: #ff6b6b;
+
+  /* Accent — parcelada / destaque secundário */
+  --color-installment: #ffc24b;
+  --color-brand: #ffa023; /* laranja do logo "Ledger" */
+
+  /* Accent — links e navegação ativa */
+  --color-link: #6e8fff;
+
+  /* Ícone de despesa fixa — fundo translúcido */
+  --color-expense-icon-bg: #312227;
+
+  /* Gradientes dos cartões */
+  --color-card-pink-from: #b41858;
+  --color-card-pink-to: #5d0c2c;
+  --color-card-purple-from: #7135d8;
+  --color-card-purple-to: #432080;
+
+  --bottom-nav-height: 4rem;
+
+  --font-sans: 'Poppins', system-ui, sans-serif;
+  --font-display: 'Cinzel', serif;
+}
+
+@layer base {
+  html,
+  body {
+    font-family: var(--font-sans);
+    height: 100%;
+    overscroll-behavior-y: contain;
+    -webkit-tap-highlight-color: transparent;
+    background-color: var(--color-bg-app);
+    color: var(--color-text-primary);
+  }
+
+  input,
+  select,
+  textarea {
+    font-size: 16px;
+  }
+}
+
+@layer utilities {
+  .pt-safe {
+    padding-top: env(safe-area-inset-top);
+  }
+  .pb-safe {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  .pl-safe {
+    padding-left: env(safe-area-inset-left);
+  }
+  .pr-safe {
+    padding-right: env(safe-area-inset-right);
+  }
+  .pb-nav {
+    padding-bottom: calc(var(--bottom-nav-height) + env(safe-area-inset-bottom));
+  }
+}

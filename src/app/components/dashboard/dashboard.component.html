@@ -1,0 +1,43 @@
+@let fullBalance = balance();
+@let monthBalance = currentMonthBalance();
+@let isLoading = loading();
+<!-- @let hasError = error(); -->
+
+<div class="dashboard h-full">
+  @if (isLoading) {
+    <div class="flex justify-center items-center h-full">
+      <app-spinner></app-spinner>
+    </div>
+  } @else {
+    @if (monthBalance) {
+      <app-month-navigator
+        [month]="monthBalance!.month"
+        [year]="fullBalance!.year"
+        [currentMonth]="fullBalance!.currentMonth"
+        [currentYear]="fullBalance!.year"
+        (monthChange)="onMonthChange($event)"
+      />
+      <div class="mb-4 mt-4">
+        <app-expense-item
+          [category]="category.INCOME"
+          [amount]="monthBalance.income.total"
+        ></app-expense-item>
+      </div>
+
+      <div class="mb-4">
+        <app-expense-item
+          [category]="category.EXPENSE"
+          [amount]="monthBalance.expense.total"
+        ></app-expense-item>
+      </div>
+
+      <div class="mb-4">
+        <app-expense-item
+          [category]="category.BALANCE"
+          [amount]="monthBalance.balance.current"
+          [previousAmount]="monthBalance.balance.previous"
+        ></app-expense-item>
+      </div>
+    }
+  }
+</div>

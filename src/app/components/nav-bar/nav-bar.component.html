@@ -1,0 +1,20 @@
+<nav
+  class="pb-safe fixed bottom-0 left-0 right-0 z-20 h-(--bottom-nav-height) bg-surface border-t border-border flex items-stretch justify-around"
+>
+  @for (item of navItems; track item.route) {
+    <a
+      [routerLink]="item.route"
+      routerLinkActive="text-[var(--color-link)]"
+      [routerLinkActiveOptions]="{ exact: item.route === '/' }"
+      class="flex flex-1 flex-col items-center justify-center gap-1 text-text-muted text-[11px]"
+    >
+      @if (isActiveRoute(item.route)) {
+        <ng-icon [name]="item.icon" size="22" color="var(--color-link)" />
+        <span class="text-link">{{ item.label }}</span>
+      } @else {
+        <ng-icon [name]="item.icon" size="22" color="var(--color-text-muted)" />
+        <span class="text-text-muted">{{ item.label }}</span>
+      }
+    </a>
+  }
+</nav>

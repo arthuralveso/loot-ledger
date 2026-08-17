@@ -1,0 +1,27 @@
+<div class="flex flex-col items-center gap-1 py-2">
+  <div class="flex items-center justify-between w-full px-2">
+    <button
+      (click)="onPreviousMonth()"
+      class="w-9 h-9 rounded-full border border-border bg-surface-elevated flex items-center justify-center text-text-primary"
+    >
+      <ng-icon name="heroChevronLeft" size="18" />
+    </button>
+
+    <span class="font-semibold text-text-primary">
+      {{ label() }}
+    </span>
+
+    <button
+      (click)="onNextMonth()"
+      class="w-9 h-9 rounded-full border border-border bg-surface-elevated flex items-center justify-center text-text-primary"
+    >
+      <ng-icon name="heroChevronRight" size="18" />
+    </button>
+  </div>
+
+  @if (!isOnCurrentMonth()) {
+    <button (click)="onBackToCurrentMonth()" class="text-sm text-link underline-offset-2">
+      Voltar ao mês atual
+    </button>
+  }
+</div>
